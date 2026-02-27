@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>종결 욕구 척도 검사지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --paper: #f5f0e8;
+    --accent: #8b4513;
+    --accent-light: #c4844a;
+    --line: #d4c9b0;
+    --selected: #8b4513;
+    --selected-text: #fff;
+    --muted: #7a6e5f;
+    --a: #2d5a27;
+    --b: #1a3a6b;
+    --c: #6b2d1a;
+    --d: #4a1a6b;
+    --e: #1a5a5a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,0.12) 28px);
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .instructions {
+    background: rgba(139,69,19,0.06);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .scale-legend {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+
+  .scale-legend span { white-space: nowrap; }
+
+  /* Progress */
+  .progress-bar {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: -28px;
+    margin-bottom: 16px;
+  }
+
+  /* Questions */
+  .question-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 13px;
+    color: var(--muted);
+    min-width: 28px;
+    padding-top: 2px;
+    font-weight: 600;
+  }
+
+  .q-body {
+    flex: 1;
+  }
+
+  .q-text {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .q-text.bold { font-weight: 700; }
+
+  .options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .option-btn {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option-btn:hover {
+    border-color: var(--accent-light);
+    background: rgba(139,69,19,0.05);
+    transform: scale(1.05);
+  }
+
+  .option-btn.selected {
+    background: var(--selected);
+    border-color: var(--selected);
+    color: var(--selected-text);
+    transform: scale(1.1);
+  }
+
+  .q-tag {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Submit area */
+  .submit-area {
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  .submit-btn {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    padding: 14px 48px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(139,69,19,0.3);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .remaining {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Results */
+  #results {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .result-header {
+    text-align: center;
+    padding: 40px 0 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .result-header h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .total-score-box {
+    display: inline-block;
+    padding: 20px 48px;
+    border: 2px solid var(--ink);
+    margin: 20px auto;
+    position: relative;
+  }
+
+  .total-score-box::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 4px; right: -4px; bottom: -4px;
+    border: 1px solid var(--accent);
+    z-index: -1;
+  }
+
+  .total-score-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .total-score-max {
+    font-size: 18px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .level-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .level-high { background: #8b1a1a; color: #fff; }
+  .level-mid  { background: var(--ink); color: var(--paper); }
+  .level-low  { background: #2d5a27; color: #fff; }
+
+  .level-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  /* Sub scores */
+  .sub-scores {
+    margin-bottom: 40px;
+  }
+
+  .sub-scores h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sub-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .sub-label {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 90px;
+    color: var(--ink);
+  }
+
+  .sub-bar-wrap {
+    flex: 1;
+    height: 10px;
+    background: var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .sub-bar {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.8s cubic-bezier(.4,0,.2,1);
+  }
+
+  .sub-score-num {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    min-width: 60px;
+    text-align: right;
+    color: var(--muted);
+  }
+
+  .bar-a { background: var(--a); }
+  .bar-b { background: var(--b); }
+  .bar-c { background: var(--c); }
+  .bar-d { background: var(--d); }
+  .bar-e { background: var(--e); }
+
+  .sub-level {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    min-width: 30px;
+    text-align: center;
+  }
+
+  .sl-high { background: #fee2e2; color: #8b1a1a; }
+  .sl-mid  { background: #f3f4f6; color: #444; }
+  .sl-low  { background: #dcfce7; color: #166534; }
+
+  /* Breakdown table */
+  .breakdown {
+    margin-bottom: 40px;
+  }
+
+  .breakdown h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .bcard {
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.5);
+  }
+
+  .bcard-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bcard-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .bcard-score { font-family: 'Noto Serif KR', serif; font-size: 22px; font-weight: 700; }
+  .bcard-range { font-size: 11px; color: var(--muted); }
+  .bcard-desc  { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  .reset-btn {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    padding: 10px 32px;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .reset-btn:hover { background: var(--ink); color: var(--paper); }
+
+  @media (max-width: 540px) {
+    .title { font-size: 22px; }
+    .breakdown-grid { grid-template-columns: 1fr; }
+    .option-btn { width: 36px; height: 36px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- FORM -->
+  <div id="form-section">
+    <header>
+      <div class="title">종결 욕구 척도 검사지</div>
+      <div class="subtitle">웹스터, 크루글란스키 공동 개발(1994) / 로에츠Roets, 반 히엘 Van Hiel 공동 보완(2007)</div>
+      <div class="instructions">
+        응답 지침: 다음의 각 항목을 읽고 당신의 신념과 경험에 비추어 수긍하는 정도를 다음과 같은 기준에 따라 답한다.
+      </div>
+      <div class="scale-legend">
+        <span>1 = 매우 아니다</span>
+        <span>2 = 다소 아니다</span>
+        <span>3 = 약간 아니다</span>
+        <span>4 = 약간 그렇다</span>
+        <span>5 = 다소 그렇다</span>
+        <span>6 = 매우 그렇다</span>
+      </div>
+    </header>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0 / 41 완료</div>
+
+    <div id="questions"></div>
+
+    <div class="submit-area">
+      <button class="submit-btn" id="submitBtn" disabled onclick="calculate()">결과 보기</button>
+      <div class="remaining" id="remainingText">41개 항목을 모두 응답해 주세요.</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="result-header">
+      <h2>나의 종결 욕구 점수</h2>
+      <div class="total-score-box">
+        <div class="total-score-num" id="totalScoreNum">—</div>
+        <div class="total-score-max">/ 246점</div>
+      </div>
+      <div><span class="level-badge" id="levelBadge">—</span></div>
+      <div class="level-desc" id="levelDesc"></div>
+    </div>
+
+    <div class="sub-scores">
+      <h3>요소별 점수</h3>
+      <div id="subScoreRows"></div>
+    </div>
+
+    <div class="breakdown">
+      <h3>요소별 해석</h3>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+    </div>
+
+    <div style="text-align:center; padding-top: 16px;">
+      <button class="reset-btn" onclick="reset()">다시 검사하기</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { id:1,  cat:'a', rev:false, bold:false, text:"나는 업무에 확실한 규칙과 질서를 두는 것이 성공을 위해 꼭 필요하다고 생각한다." },
+  { id:2,  cat:'e', rev:true,  bold:false, text:"무언가에 대해 결심을 한 이후에도 언제나 다른 의견을 적극 검토한다." },
+  { id:3,  cat:'d', rev:false, bold:true,  text:"불확실한 상황을 싫어한다." },
+  { id:4,  cat:'e', rev:false, bold:false, text:"여러 가지로 다양하게 대답할 수 있는 질문을 싫어한다." },
+  { id:5,  cat:'b', rev:true,  bold:false, text:"예측 불가한 친구들과 어울리길 좋아한다." },
+  { id:6,  cat:'a', rev:false, bold:false, text:"내 기질에는 시간이 규칙적으로 정해져 있는 질서 잡힌 생활이 맞다고 느낀다." },
+  { id:7,  cat:'a', rev:false, bold:false, text:"외식을 할 때는 전에 가본 적이 있어 예측이 가능한 식당에 가고 싶다." },
+  { id:8,  cat:'d', rev:false, bold:false, text:"내 삶에 어떤 사건이 일어난 이유가 이해되지 않으면 마음이 불편하다." },
+  { id:9,  cat:'e', rev:false, bold:false, text:"집단 내의 모두가 추구하는 가치에 어떤 한 사람이 반대하면 짜증이 난다." },
+  { id:10, cat:'a', rev:false, bold:false, text:"막판에 계획을 바꾸길 매우 싫어한다." },
+  { id:11, cat:'b', rev:false, bold:false, text:"무엇을 예측할 수 있을지 알지 못하는 채로 낯선 상황에 들어서길 싫어한다." },
+  { id:12, cat:'c', rev:false, bold:false, text:"결정을 내리면 안심이 된다." },
+  { id:13, cat:'c', rev:false, bold:false, text:"어떤 문제에 직면하면 빨리 해결하고 싶어 안달한다." },
+  { id:14, cat:'d', rev:false, bold:false, text:"중요한 문제를 놓고 갈팡질팡하게 되면 매우 짜증이 난다." },
+  { id:15, cat:'c', rev:false, bold:false, text:"어떤 문제의 해결책을 바로 찾지 못하면 급세 초조해지고 안달이 난다." },
+  { id:16, cat:'c', rev:false, bold:false, text:"하룻밤 동안 곰곰이 생각하기보다 빨리 결정해 버리고 싶다." },
+  { id:17, cat:'c', rev:false, bold:false, text:"결정할 시간이 넉넉히 남아 있어도 빨리 결정해야 할 것 같은 강박을 느낀다." },
+  { id:18, cat:'b', rev:true,  bold:false, text:"막판에 계획이 바뀌면 재미있다고 느낀다." },
+  { id:19, cat:'b', rev:true,  bold:false, text:"무슨 일이 생길지 모르는 채로 새로운 상황에 들어서는 불확실성을 즐긴다." },
+  { id:20, cat:'a', rev:true,  bold:false, text:"개인 공간이 대체로 어수선하고 정리가 되어있지 않은 편이다." },
+  { id:21, cat:'d', rev:false, bold:false, text:"대다수의 사회적 갈등에서 어느 쪽이 옳고 어느 쪽이 옳지 않은지 쉽게 분간할 수 있다." },
+  { id:22, cat:'c', rev:false, bold:false, text:"거의 언제나, 심지어 그럴 이유가 없을 때조차 빨리 결정을 내려야 할 것 같아 마음이 급하다." },
+  { id:23, cat:'a', rev:false, bold:false, text:"질서 정연함과 정리 정돈이야말로 훌륭한 학생의 가장 중요한 덕목이라고 믿는다." },
+  { id:24, cat:'e', rev:true,  bold:false, text:"대다수의 갈등 상황을 놓고 봤을 때, 대개는 양쪽 모두 옳은 견해일 수도 있다고 믿는 편이다." },
+  { id:25, cat:'b', rev:false, bold:false, text:"행동을 예측할 수 없는 사람들과 어울리길 좋아하지 않는다." },
+  { id:26, cat:'b', rev:false, bold:false, text:"상대가 어떻게 행동할지 예측할 수 있다는 점에서 오래 알고 지낸 친구들과 어울리길 선호한다." },
+  { id:27, cat:'a', rev:true,  bold:false, text:"나는 목표와 요건을 확실히 밝히지 않는 수업에서 가장 잘 배울 것 같다." },
+  { id:28, cat:'e', rev:true,  bold:false, text:"어떤 문제에 대해 생각할 때는 가능하다면 그 문제에 대한 다양한 의견을 고려한다." },
+  { id:29, cat:'d', rev:false, bold:false, text:"언제나 사람들의 생각을 알고 싶어 한다." },
+  { id:30, cat:'d', rev:false, bold:false, text:"어떤 사람의 말이 다양한 의미를 띨 가능성이 있는 경우를 싫어한다." },
+  { id:31, cat:'d', rev:false, bold:false, text:"결정을 내리기 어려워하는 사람의 말을 듣고 있으면 짜증이 난다." },
+  { id:32, cat:'a', rev:false, bold:false, text:"내 경험에 비추어 보면 일관된 일과를 세워놓내 세워놓는 것이 삶을 더 즐겁게 하는 것 같다." },
+  { id:33, cat:'a', rev:false, bold:false, text:"확실하고 체계적인 생활방식을 즐긴다." },
+  { id:34, cat:'e', rev:true,  bold:false, text:"나와 다른 의견을 가진 사람들과의 교류가 더 즐겁다." },
+  { id:35, cat:'a', rev:false, bold:false, text:"모든 것이 저마다 제자리에 있는 것이 좋다." },
+  { id:36, cat:'d', rev:false, bold:false, text:"어떤 사람의 말뜻이나 의도가 확실하게 와닿지 않으면 마음이 불편하다." },
+  { id:37, cat:'e', rev:true,  bold:false, text:"어떤 문제에 직면하다는 늘 여러 가지 해결책을 생각한다." },
+  { id:38, cat:'d', rev:false, bold:false, text:"불확실한 상태에 계속 놓여 있는 것보다 나쁜소식이라도 빨리 알게 되는 편이 낫다." },
+  { id:39, cat:'e', rev:false, bold:false, text:"나 자신의 견해를 세우기 전에 여러 의견을 참고하지 않는 편이다." },
+  { id:40, cat:'b', rev:false, bold:false, text:"예측할 수 없는 상황을 싫어한다." },
+  { id:41, cat:'a', rev:true,  bold:true,  text:"일이나 학업에서 날마다 규칙적인 일과들이 싫다." },
+];
+
+const catInfo = {
+  a: { name: '질서 선호', color: '#2d5a27', barClass: 'bar-a', min:10, max:60, midLow:21, midHigh:49, lowMax:20, highMin:50 },
+  b: { name: '예측 가능성 선호', color: '#1a3a6b', barClass: 'bar-b', min:8, max:48, midLow:14, midHigh:38, lowMax:13, highMin:39 },
+  c: { name: '결단성', color: '#6b2d1a', barClass: 'bar-c', min:6, max:36, midLow:12, midHigh:29, lowMax:11, highMin:30 },
+  d: { name: '모호함 거부', color: '#4a1a6b', barClass: 'bar-d', min:9, max:54, midLow:18, midHigh:43, lowMax:17, highMin:44 },
+  e: { name: '닫힌 마음', color: '#1a5a5a', barClass: 'bar-e', min:8, max:48, midLow:14, midHigh:38, lowMax:13, highMin:39 },
+};
+
+const catDesc = {
+  a: '일상적 루틴과 정돈된 환경을 선호하는 경향. 점수가 높을수록 체계적이고 계획적인 생활을 중시합니다.',
+  b: '미래를 예상할 수 있길 선호하는 경향. 점수가 높을수록 예측 가능한 상황과 사람들을 선호합니다.',
+  c: '빠르게 결론에 도달하려는 경향. 점수가 높을수록 즉각적인 결정을 내리고 싶어 합니다.',
+  d: '불분명한 상황을 불편해하는 경향. 점수가 높을수록 명확한 의미와 의도를 필요로 합니다.',
+  e: '한번 형성한 견해를 고수하는 경향. 점수가 높을수록 다른 관점을 받아들이기 어려워합니다.',
+};
+
+const answers = {};
+
+function buildQuestions() {
+  const container = document.getElementById('questions');
+  questions.forEach(q => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.id = `q-block-${q.id}`;
+    
+    const optionsHTML = [1,2,3,4,5,6].map(v =>
+      `<button class="option-btn" data-q="${q.id}" data-v="${v}" onclick="selectAnswer(${q.id},${v})">${v}</button>`
+    ).join('');
+
+    block.innerHTML = `
+      <div class="q-num">${q.id}</div>
+      <div class="q-body">
+        <div class="q-text${q.bold ? ' bold' : ''}">${q.text}${q.rev ? ' <span style="color:var(--muted);font-size:12px;">®</span>' : ''}</div>
+        <div class="options" id="opts-${q.id}">${optionsHTML}</div>
+      </div>
+    `;
+    container.appendChild(block);
+  });
+}
+
+function selectAnswer(qId, val) {
+  answers[qId] = val;
+
+  // Update UI
+  document.querySelectorAll(`#opts-${qId} .option-btn`).forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.v) === val);
+  });
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(answers).length;
+  const pct = (count / 41) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${count} / 41 완료`;
+
+  if (count === 41) {
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('remainingText').textContent = '모두 완료했습니다. 결과를 확인하세요!';
+  } else {
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('remainingText').textContent = `${41 - count}개 항목이 남았습니다.`;
+  }
+}
+
+function getScore(q) {
+  const raw = answers[q.id];
+  return q.rev ? (7 - raw) : raw;
+}
+
+function getLevel(score, info) {
+  if (score >= info.highMin) return 'high';
+  if (score <= info.lowMax) return 'low';
+  return 'mid';
+}
+
+function getLevelLabel(level) {
+  if (level === 'high') return '높음';
+  if (level === 'low') return '낮음';
+  return '중간';
+}
+
+function calculate() {
+  // Sub scores
+  const subScores = { a:0, b:0, c:0, d:0, e:0 };
+  questions.forEach(q => { subScores[q.cat] += getScore(q); });
+
+  const total = Object.values(subScores).reduce((a,b) => a+b, 0);
+
+  // Show results
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  window.scrollTo(0,0);
+
+  document.getElementById('totalScoreNum').textContent = total;
+
+  // Total level
+  let totalLevel, totalLabel, totalDesc;
+  if (total >= 205) {
+    totalLevel = 'high'; totalLabel = '종결 욕구 높음';
+    totalDesc = '불확실성을 강하게 불편해하며, 빠른 결론과 명확한 답을 강하게 원하는 편입니다.';
+  } else if (total <= 82) {
+    totalLevel = 'low'; totalLabel = '종결 욕구 낮음';
+    totalDesc = '불확실성을 비교적 편안하게 받아들이며, 열린 결말과 다양한 가능성을 즐기는 편입니다.';
+  } else {
+    totalLevel = 'mid'; totalLabel = '종결 욕구 중간';
+    totalDesc = '상황에 따라 유연하게 대응하며, 종결 욕구가 평균적인 수준입니다.';
+  }
+
+  const badge = document.getElementById('levelBadge');
+  badge.textContent = totalLabel;
+  badge.className = `level-badge level-${totalLevel}`;
+  document.getElementById('levelDesc').textContent = totalDesc;
+
+  // Sub score rows
+  const rowsEl = document.getElementById('subScoreRows');
+  rowsEl.innerHTML = '';
+  ['a','b','c','d','e'].forEach(cat => {
+    const info = catInfo[cat];
+    const sc = subScores[cat];
+    const range = info.max - info.min;
+    const pct = ((sc - info.min) / range) * 100;
+    const lv = getLevel(sc, info);
+
+    rowsEl.innerHTML += `
+      <div class="sub-row">
+        <div class="sub-label">${info.name}</div>
+        <div class="sub-bar-wrap">
+          <div class="sub-bar ${info.barClass}" style="width:${pct}%"></div>
+        </div>
+        <div class="sub-score-num">${sc} / ${info.max}</div>
+        <span class="sub-level sl-${lv}">${getLevelLabel(lv)}</span>
+      </div>
+    `;
+  });
+
+  // Breakdown cards
+  const grid = document.getElementById('breakdownGrid');
+  grid.innerHTML = '';
+  ['a','b','c','d','e'].forEach(cat => {
+    const info = catInfo[cat];
+    const sc = subScores[cat];
+    const lv = getLevel(sc, info);
+
+    grid.innerHTML += `
+      <div class="bcard">
+        <div class="bcard-title">
+          <span class="bcard-dot" style="background:${info.color}"></span>
+          ${info.name}
+        </div>
+        <div class="bcard-score">${sc}점</div>
+        <div class="bcard-range">범위: ${info.min}~${info.max}점 / ${getLevelLabel(lv)}</div>
+        <div class="bcard-desc">${catDesc[cat]}</div>
+      </div>
+    `;
+  });
+}
+
+function reset() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('form-section').style.display = 'block';
+  
+  // Reset all buttons
+  document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+buildQuestions();
+updateProgress();
+</script>
+</body>
+</html>
